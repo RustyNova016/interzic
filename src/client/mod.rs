@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::path::Path;
 use std::sync::Arc;
 
@@ -11,9 +12,11 @@ use musicbrainz_db_lite::DBClient;
 use musicbrainz_rs::client::MusicBrainzClient;
 
 use crate::client::builder::ClientBuilder;
+use crate::models::services::subsonic::SubsonicClient;
 use crate::models::services::youtube::error::InterzicYoutubeError;
 
 pub mod builder;
+pub mod subsonic;
 
 pub struct InterzicClient {
     pub database_client: sqlx::SqlitePool,
@@ -22,6 +25,8 @@ pub struct InterzicClient {
     musicbrainz_db_lite_client: Option<Arc<DBClient>>,
     listenbrainz_client: Option<Arc<listenbrainz::raw::Client>>,
     youtube_client: Option<Arc<YoutubeClient>>,
+
+    subsonic_clients: HashMap<String, SubsonicClient>,
 }
 
 impl InterzicClient {
